@@ -1,4 +1,4 @@
-# SyncFlow
+# JobRelay
 
 Plataforma distribuída de processamento de tarefas. Node, TypeScript, React e **Postgres como única infraestrutura de fila** (`FOR UPDATE SKIP LOCKED`; sem Redis nem RabbitMQ).
 
