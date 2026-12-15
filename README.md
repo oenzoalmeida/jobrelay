@@ -58,6 +58,8 @@ Sobe Postgres 16, migração, API com painel (`http://localhost:3333`) e workers
 
 ## Testes e experimentos
 
+**Benchmark:** use apenas um banco descartável. O script limpa tabelas. Não aponte `DATABASE_URL` para um banco compartilhado ou de produção.
+
 ```bash
 npm test            # unitários e web
 npm run test:pg     # integração com Postgres real (inclui kill -9)

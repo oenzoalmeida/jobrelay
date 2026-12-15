@@ -25,7 +25,7 @@ Use um banco **descartável**: o script limpa as tabelas.
 | `FOR UPDATE`              | 0, 0, 0                         | 1613 ± 110             |
 | `FOR UPDATE SKIP LOCKED`  | 0, 0, 0                         | 2022 ± 143             |
 
-A variante ingênua entrega as mesmas tarefas a vários consumidores (centenas de vezes cada). A coluna de claims duplicados mostra o número de entregas além da primeira. A variante `SKIP LOCKED` é a do sistema real (`claim()`), com todo o trabalho de registro; as outras duas são consultas mínimas, então a comparação de vazão **favorece** as alternativas, e mesmo assim `SKIP LOCKED` foi mais rápida. Limite: 8 consumidores em 2 CPUs.
+A variante ingênua permite que mais de um consumidor pegue a mesma tarefa. Cada valor da coluna de claims duplicados é o total de registros além do primeiro em uma repetição completa de 2.000 tarefas, não o total por tarefa. A variante `SKIP LOCKED` é a do sistema real (`claim()`), com todo o trabalho de registro; as outras duas são consultas mínimas, então a comparação de vazão **favorece** as alternativas, e mesmo assim `SKIP LOCKED` foi mais rápida. Limite: 8 consumidores em 2 CPUs.
 
 ## E2. Escalabilidade com 1, 2 e 4 processos worker
 
