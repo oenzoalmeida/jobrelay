@@ -53,6 +53,7 @@ export function LoginPage() {
     <main id="conteudo" className="login-scene mx-auto flex max-w-sm flex-col pt-12">
       <div className="login-scene-bg" aria-hidden="true" />
       <Card className="login-glass">
+        <p className="mb-1 text-sm font-semibold text-primary">JobRelay</p>
         <h1 className="text-xl font-semibold text-fg">Entrar no painel</h1>
         <CardDescription>Use o e-mail e a senha da sua organização.</CardDescription>
         <form className="mt-5 space-y-4" onSubmit={onSubmit} noValidate>

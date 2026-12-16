@@ -1,4 +1,4 @@
-# SyncFlow: painel interno e API; nada deve ser indexado.
+# JobRelay: painel interno e API; nada deve ser indexado.
 # robots.txt não substitui autenticação, autorização ou cabeçalhos noindex.
 User-agent: *
 Disallow: /

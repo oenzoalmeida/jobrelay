@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Tokens semânticos: os componentes usam bg-surface, text-fg etc., nunca cores cruas.
-   Identidade SyncFlow: console de infraestrutura, azul-petróleo + âmbar, tipografia mono do sistema. */
+   Identidade JobRelay: console de infraestrutura, azul-petróleo + âmbar, tipografia mono do sistema. */
 :root {
   --sf-bg: oklch(0.96 0.01 220);
   --sf-surface: oklch(0.99 0.005 220);
