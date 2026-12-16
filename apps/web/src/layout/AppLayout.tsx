@@ -40,8 +40,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
           <Link href="/" className="flex items-baseline gap-2 font-bold tracking-tight">
-            <span className="text-primary">sync</span>
-            <span className="text-fg">flow</span>
+            <span className="text-primary">
+              Job<span className="text-fg">Relay</span>
+            </span>
             {user?.orgIsDemo && (
               <span className="rounded bg-warning/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-warning-strong">
                 demo
