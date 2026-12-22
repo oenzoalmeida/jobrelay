@@ -1,4 +1,4 @@
-# SyncFlow: imagem única para API e worker (o comando decide o papel).
+# JobRelay: imagem única para API e worker (o comando decide o papel).
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./

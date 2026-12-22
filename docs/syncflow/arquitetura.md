@@ -1,4 +1,4 @@
-# Arquitetura do SyncFlow
+# Arquitetura do JobRelay
 
 ## Visão geral
 

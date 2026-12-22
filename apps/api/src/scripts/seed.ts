@@ -23,7 +23,7 @@ const { db } = await openDb(loadEnv());
 const sql = (db as PgClient).raw();
 
 const [orgRaw] = await sql`
-  INSERT INTO organizations (slug, name, is_demo) VALUES ('demo', 'Demonstração SyncFlow', TRUE)
+  INSERT INTO organizations (slug, name, is_demo) VALUES ('demo', 'Demonstração JobRelay', TRUE)
   ON CONFLICT (slug) DO UPDATE SET is_demo = TRUE
   RETURNING id`;
 const org = orgRaw!;

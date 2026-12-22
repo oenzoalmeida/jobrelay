@@ -11,7 +11,7 @@ Ler e depois escrever em dois comandos (`SELECT … LIMIT 1` e `UPDATE`) tem uma
 - `SELECT … FOR UPDATE`: correto, mas quem perde a corrida **espera** a trava e depois descarta a linha, serializando os workers na cabeça da fila.
 - `SELECT … FOR UPDATE SKIP LOCKED`: quem encontra a linha travada a **pula** e segue para a próxima. Sem espera e sem duplicidade de claim.
 
-O SyncFlow usa a segunda forma dentro de um único comando atômico (CTE `candidate` + `UPDATE`). O experimento E1 mede as três variantes em Postgres real (`docs/syncflow/experimentos.md`).
+O JobRelay usa a segunda forma dentro de um único comando atômico (CTE `candidate` + `UPDATE`). O experimento E1 mede as três variantes em Postgres real (`docs/syncflow/experimentos.md`).
 
 ## Leases, heartbeat e fencing
 
@@ -19,7 +19,7 @@ Um worker não "possui" a tarefa para sempre: possui um **lease** com validade. 
 
 ## Semântica de entrega: pelo menos uma vez
 
-Um worker pode aplicar o efeito e morrer antes de registrar a conclusão. Do lado do banco não há como distinguir isso de "morreu antes de aplicar". Por isso o sistema recoloca a tarefa na fila, e o efeito pode ocorrer mais de uma vez. **O SyncFlow garante at-least-once e não afirma exactly-once.**
+Um worker pode aplicar o efeito e morrer antes de registrar a conclusão. Do lado do banco não há como distinguir isso de "morreu antes de aplicar". Por isso o sistema recoloca a tarefa na fila, e o efeito pode ocorrer mais de uma vez. **O JobRelay garante at-least-once e não afirma exactly-once.**
 
 O que é possível é tornar o **efeito** idempotente. O handler `demo.ledger.credit` grava com uma chave de efeito única `(org_id, effect_key)` e `ON CONFLICT DO NOTHING`: a reentrega vira no-op. O handler `demo.naive.credit` não faz isso, de propósito, para demonstrar o problema. O experimento E3 mostra os dois comportamentos após `kill -9` (resultado real no documento de experimentos).
 
