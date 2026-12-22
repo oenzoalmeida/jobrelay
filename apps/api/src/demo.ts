@@ -15,7 +15,7 @@ export const DEMO_USERS = [
 export async function ensureDemoOrg(db: PgClient, password: string): Promise<{ orgId: number }> {
   const sql = db.raw();
   const [org] = await sql`
-    INSERT INTO organizations (slug, name, is_demo) VALUES (${DEMO_ORG_SLUG}, 'Demonstração SyncFlow', TRUE)
+    INSERT INTO organizations (slug, name, is_demo) VALUES (${DEMO_ORG_SLUG}, 'Demonstração JobRelay', TRUE)
     ON CONFLICT (slug) DO UPDATE SET is_demo = TRUE
     RETURNING id`;
   const orgId = Number(org!.id);

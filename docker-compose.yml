@@ -1,4 +1,4 @@
-# SyncFlow: Postgres 16 + migração + API/painel + workers escaláveis.
+# JobRelay: Postgres 16 + migração + API/painel + workers escaláveis.
 #   docker compose up --build --scale worker=4
 # Credenciais abaixo são só para desenvolvimento local descartável.
 services:

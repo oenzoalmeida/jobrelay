@@ -209,7 +209,7 @@ export function buildOpenApi(version: string) {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'SyncFlow API',
+      title: 'JobRelay API',
       version,
       description:
         'Plataforma de processamento distribuído de tarefas. Entrega at-least-once: use idempotencyKey ao enfileirar e efeitos idempotentes nos handlers.',

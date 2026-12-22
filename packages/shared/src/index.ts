@@ -149,7 +149,7 @@ export const TASK_TYPE_INFO: TaskTypeInfo[] = [
     title: 'Eco',
     description: 'Devolve a mensagem recebida. Tarefa mínima para medir o custo do escalonador.',
     idempotent: true,
-    example: { message: 'olá, SyncFlow' },
+    example: { message: 'olá, JobRelay' },
   },
   {
     type: 'demo.sleep',
